@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEET & JEE Practice — Quiz App</title>
+  <meta name="description" content="NEET & JEE practice app with chapter/topic filters, NCERT page refs, and NEET PYQs. Single-page, host anywhere." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container wrap">
+      <div class="logo">
+        <div class="mark"></div>
+        <div>
+          <div class="title">NEET & JEE Practice</div>
+          <div class="subtitle">Chapter-wise • Topic filters • NCERT page • NEET PYQs</div>
+        </div>
+      </div>
+      <div class="tools">
+        <button id="importBtn" title="Import questions JSON">Import</button>
+        <button id="exportBtn" title="Export current questions JSON">Export</button>
+        <button id="addBtn" title="Add a custom question">Add Question</button>
+        <a class="btn" id="printBtn" href="#">Print</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Views -->
+  <main class="container">
+    <!-- HOME VIEW (no questions shown) -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>Master NEET & JEE with Smart Practice</h1>
+        <p>Filter by subject, chapter, topic, NCERT page, difficulty & year. Practice one question at a time with instant solutions and explanations.</p>
+      </div>
+
+      <div class="filters card">
+        <div class="grid">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject"></select>
+          </div>
+          <div class="field">
+            <label for="chapter">Chapter</label>
+            <select id="chapter"></select>
+          </div>
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic"></select>
+          </div>
+          <div class="field">
+            <label for="ncertMin">NCERT Page (min)</label>
+            <input type="number" id="ncertMin" placeholder="e.g., 45" />
+          </div>
+          <div class="field">
+            <label for="ncertMax">NCERT Page (max)</label>
+            <input type="number" id="ncertMax" placeholder="e.g., 62" />
+          </div>
+          <div class="field">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option value="">Any</option>
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exam">Exam</label>
+            <select id="exam">
+              <option value="">Any</option>
+              <option>NEET</option>
+              <option>JEE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="year">Year</label>
+            <select id="year">
+              <option value="">Any</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020</option>
+              <option>2019</option>
+              <option>2018</option>
+              <option>2017</option>
+              <option>2016</option>
+              <option>2015</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2">
+            <label for="search">Search (keywords, formulae, tags)</label>
+            <input type="text" id="search" placeholder="e.g., photoelectric, aldehyde, genetics…" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="startBtn">Start Quiz ▶</button>
+          <button class="btn secondary" id="reset">Reset</button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="home-cards">
+        <div class="subject-card" data-subject="Physics">
+          <h3>Physics</h3>
+          <p>Electrostatics, Current, Optics, Thermodynamics, Waves…</p>
+          <button class="btn link-to-quiz" data-subject="Physics">Practice Physics ▶</button>
+        </div>
+        <div class="subject-card" data-subject="Chemistry">
+          <h3>Chemistry</h3>
+          <p>Physical, Organic, Inorganic — NCERT-aligned + PYQs</p>
+          <button class="btn link-to-quiz" data-subject="Chemistry">Practice Chemistry ▶</button>
+        </div>
+        <div class="subject-card" data-subject="Biology">
+          <h3>Biology</h3>
+          <p>Genetics, Human Physiology, Ecology, Plant Physiology…</p>
+          <button class="btn link-to-quiz" data-subject="Biology">Practice Biology ▶</button>
+        </div>
+      </div>
+      <div class="tip small">
+        Tip: All custom questions & filters are saved locally in your browser.
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW (one-by-one) -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <button class="btn secondary" id="backHome">⟵ Home</button>
+        <div class="pill" id="quizMeta"></div>
+        <div class="pill" id="quizProgress"></div>
+      </div>
+
+      <article class="card" id="quizCard">
+        <div class="meta" id="qMeta"></div>
+        <div class="qtext" id="qText"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="reveal" id="qReveal" hidden></div>
+        <details id="qDetails" class="exp-details" hidden>
+          <summary><span class="caret">▶</span> Explanation / Solution Steps</summary>
+          <div class="explain" id="qExplain"></div>
+        </details>
+        <div class="quiz-actions">
+          <button class="btn secondary" id="prevQ">◀ Prev</button>
+          <button class="btn" id="nextQ">Next ▶</button>
+          <button class="btn tertiary" id="skipQ">Skip ⤼</button>
+        </div>
+      </article>
+
+      <div class="summary card" id="quizSummary" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container owner">
+      <div class="avatar"></div>
+      <div>
+        <div>Owner: <strong>NAVEED ALI</strong> • Email: <a href="mailto:naveedalicodes1@gmail.com">naveedalicodes1@gmail.com</a></div>
+        <div class="small">Single HTML app • Host on GitHub Pages / Netlify / Vercel</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal root -->
+  <div id="modal-root" class="modal-root" style="display:none"></div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
